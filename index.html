@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="./thaniya-intro.js" data-text="THANIYA PROJECT"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0e11">
+<title>Thaniya-animation — 설치 없이 바로 쓰는 프레임 애니메이션 제작 도구</title>
+<meta name="description" content="브라우저에서 바로 그리는 프레임 애니메이션. 어니언 스킨 · 레이어 · 펜 필압 · 타임라인 · 올가미 선택, GIF · MP4 · PNG · 스프라이트 시트 내보내기까지.">
+<meta name="author" content="타니아 (Thaniya project)">
+<meta property="og:title" content="Thaniya-animation — 프레임 애니메이션을 간단하게">
+<meta property="og:description" content="설치 없이 그리고, 넘겨 보고, 움짤과 영상으로.">
+<meta property="og:image" content="assets/editor.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3CclipPath id=%22f%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227.5%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path=%22url%28%23f%29%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23dbbe43%22/%3E%3Crect width=%226%22 height=%2232%22 fill=%22%231b1b1b%22/%3E%3Crect x=%2226%22 width=%226%22 height=%2232%22 fill=%22%231b1b1b%22/%3E%3Crect x=%221.8%22 y=%223.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%223.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%221.8%22 y=%2210.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%2210.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%221.8%22 y=%2217.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%2217.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%221.8%22 y=%2224.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%2224.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3C/g%3E%3Cg transform=%22translate%287.6 7.4%29 scale%28.7%29%22 fill=%22none%22 stroke=%22%231b1b1b%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z%22/%3E%3Cpath d=%22M8.5 13.5v.6M15.5 13.5v.6%22/%3E%3Cpath d=%22M11.2 16.3h1.6L12 17.1z%22 fill=%22%231b1b1b%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0e0e11;--bg2:#15151a;--line:rgba(255,255,255,.12);--text:#f4f4f5;--muted:#a1a1aa;--accent:#dbbe43;--card:rgba(255,255,255,.04)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{word-break:keep-all;margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}svg{display:block}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--text);background:var(--text);color:var(--bg);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#1b1b1b}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.sm{height:36px;padding:0 16px;font-size:14px}
+.btn:hover{filter:brightness(1.06)}.btn.ghost:hover{border-color:var(--muted)}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}.nav a:hover{color:var(--text)}
+.hero{position:relative;padding:148px 0 0;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:760px;background:radial-gradient(60% 55% at 50% 0%,rgba(219,190,67,.30),transparent 70%),radial-gradient(40% 40% at 12% 18%,rgba(120,110,255,.20),transparent 70%),radial-gradient(40% 40% at 90% 12%,rgba(255,140,90,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.appicon{width:84px;height:84px;margin:0 auto 30px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center}.appicon svg{width:56px;height:56px}
+.pill{max-width:100%;white-space:nowrap;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;color:var(--muted);margin-bottom:22px}
+.pill em{font-style:normal;font-weight:800;font-size:11px;padding:3px 8px;border-radius:99px;background:var(--accent);color:#1b1b1b}
+.hero h1{margin:0;white-space:nowrap;font-size:clamp(28px,8.6vw,74px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kicker{margin:14px 0 0;color:var(--accent);font-weight:700;font-size:clamp(14px,1.8vw,16px)}
+.sub{margin:18px auto 0;max-width:34em;font-size:clamp(17px,2.2vw,21px);opacity:.9}
+.cta{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+.formats{margin-top:64px}.formats p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.fmtrow{display:flex;justify-content:center;gap:clamp(16px,4.4vw,50px);flex-wrap:wrap;font-weight:800;font-size:clamp(17px,2.4vw,24px);letter-spacing:.02em}.fmtrow span{opacity:.82}
+.shot{margin:68px auto 0;width:min(1060px,100%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;background:#222}
+.shot .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#1d1d21;border-bottom:1px solid rgba(255,255,255,.08)}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.shot .bar i:nth-child(2){background:#febc2e}.shot .bar i:nth-child(3){background:#28c840}
+.shot .bar b{margin-left:12px;font-size:12px;font-weight:500;color:#9a9aa3}
+.shot img{display:block;width:100%;height:auto}
+section{padding:100px 0}section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+h2{margin:8px 0 0;font-size:clamp(28px,4.2vw,40px);line-height:1.25;letter-spacing:-.01em}
+.lead{margin:14px 0 0;max-width:36em;color:var(--muted);font-size:17px}
+.grid{margin-top:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(219,190,67,.12);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
+.steps{margin-top:46px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.step b{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:8px}
+.step b::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--accent);color:#1b1b1b;font-size:14px;display:grid;place-items:center;flex:none}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.keys{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.keys div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+kbd{font:600 13px/1 ui-monospace,Consolas,monospace;padding:6px 9px;border-radius:7px;background:#1f1f24;border:1px solid var(--line);white-space:nowrap}
+.faq{margin-top:36px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-size:17px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{transition:transform .2s;color:var(--muted);flex:none}.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{margin:0 0 18px;color:var(--muted);font-size:15.5px}
+.final{text-align:center}.final .cta{margin-top:26px}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer b{color:var(--text)}
+/* Thaniya Project 안내 팝업 */
+.tp-popup{position:fixed;right:20px;bottom:20px;z-index:100;width:288px;padding:14px 14px 12px;border-radius:22px;color:var(--text);
+  background:radial-gradient(120% 90% at 0% 0%,rgba(219,190,67,.22),transparent 60%),rgba(22,23,27,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(219,190,67,.4);box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.9,.3,1.25)}
+.tp-popup.show{opacity:1;transform:none;pointer-events:auto}
+.tp-close{position:absolute;top:10px;right:10px;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;color:var(--muted);background:rgba(255,255,255,.07)}
+.tp-close svg{width:12px;height:12px}.tp-close:hover{background:rgba(255,255,255,.16);color:#fff}
+.tp-head{display:flex;align-items:center;gap:12px;padding-right:20px}
+.tp-logo-wrap{flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 40%,#17171b,#000);
+  box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 1px rgba(219,190,67,.25),inset 0 1px 0 rgba(255,255,255,.06);color:var(--accent);font:700 22px sans-serif}
+.tp-logo{width:44px;height:44px;object-fit:contain}
+.tp-text{min-width:0;display:flex;flex-direction:column;gap:3px}
+.tp-eyebrow,.tp-title,.tp-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-eyebrow{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase}
+.tp-title{margin:0;font-size:16px;font-weight:700;color:#fff;line-height:1.2}
+.tp-desc{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.tp-go{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#1b1b1b;white-space:nowrap;
+  background:linear-gradient(180deg,#f0d562,var(--accent));box-shadow:0 4px 12px rgba(219,190,67,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s,box-shadow .15s}
+.tp-go svg{width:14px;height:14px}.tp-go:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(219,190,67,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.tp-skip{display:block;margin:8px auto 0;padding:2px 6px;background:none;border:0;cursor:pointer;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.tp-skip:hover{color:var(--text)}
+@media (max-width:600px){.tp-popup{right:12px;bottom:12px;width:min(288px,calc(100vw - 24px))}}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.nav{display:none}}
+.pill span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.logo span{display:none}.top .btn.sm{padding:0 12px;font-size:13px}.kicker,.note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid,.steps,.keys{grid-template-columns:1fr}section{padding:72px 0}.hero{padding-top:120px}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Thaniya-animation 홈"><svg viewBox="0 0 32 32"><defs><clipPath id="lg1"><rect width="32" height="32" rx="7.5"/></clipPath></defs><g clip-path="url(#lg1)"><rect width="32" height="32" fill="#dbbe43"/><rect width="6" height="32" fill="#1b1b1b"/><rect x="26" width="6" height="32" fill="#1b1b1b"/><rect x="1.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/></g><g transform="translate(7.6 7.4) scale(.7)" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8.5 13.5v.6M15.5 13.5v.6"/><path d="M11.2 16.3h1.6L12 17.1z" fill="#1b1b1b"/></g></svg><span>Thaniya-animation</span></a>
+  <nav class="nav" aria-label="주요 메뉴"><a href="mypage.html">마이페이지</a><a href="#features">주요 기능</a><a href="#workflow">작업 흐름</a><a href="#keys">단축키</a><a href="#faq">자주 묻는 질문</a></nav>
+  <span style="display:flex;gap:8px"><a class="btn sm ghost" href="mypage.html">내 작품</a><a class="btn sm acc" href="edit.html">편집 시작</a></span>
+</div></header>
+<main>
+<section class="hero" id="intro" style="padding-bottom:0"><div class="wrap">
+  <div class="appicon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><clipPath id="lg2"><rect width="32" height="32" rx="7.5"/></clipPath></defs><g clip-path="url(#lg2)"><rect width="32" height="32" fill="#dbbe43"/><rect width="6" height="32" fill="#1b1b1b"/><rect x="26" width="6" height="32" fill="#1b1b1b"/><rect x="1.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/></g><g transform="translate(7.6 7.4) scale(.7)" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8.5 13.5v.6M15.5 13.5v.6"/><path d="M11.2 16.3h1.6L12 17.1z" fill="#1b1b1b"/></g></svg></div>
+  <h1>Thaniya-animation</h1>
+  <p class="kicker">설치 없이 바로 쓰는 프레임 애니메이션 제작 도구</p>
+  <p class="sub">그리고, 넘겨 보고, 움짤과 영상으로.<br>펜 태블릿 필압까지 브라우저에서 그대로.</p>
+  <div class="cta"><a class="btn acc" href="edit.html">편집 시작하기 <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn ghost" href="mypage.html">내 작품 보기</a></div>
+  <p class="note">무료 · 회원가입 없음 · 작업은 내 브라우저에만 보관돼요</p>
+  <div class="formats"><p>이런 형식으로 저장할 수 있습니다</p>
+    <div class="fmtrow"><span>GIF</span><span>MP4</span><span>WebM</span><span>PNG</span><span>ZIP</span><span>SPRITE</span><span>THANIYA</span></div></div>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i><b>Thaniya-animation — 공 튀기기 장면을 작업하는 화면</b></div>
+    <img src="assets/editor.webp" width="1600" height="1000" alt="Thaniya-animation 편집 화면: 왼쪽 프레임 목록과 파트, 가운데 공 튀기기 그림과 어니언 스킨, 아래 레이어별 셀 미리보기가 있는 타임라인" fetchpriority="high"></div>
+</div></section>
+<section id="features" class="alt"><div class="wrap">
+  <div class="eyebrow">기능</div><h2>애니메이션 작업에 필요한 것을 한곳에</h2>
+  <p class="lead">전문가용 애니메이션 도구의 작업 방식을 담되, 처음 쓰는 사람도 바로 알 수 있게 만들었어요.</p>
+  <div class="grid"><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></div><h3>프레임 · 타임라인</h3><p>프레임마다 그리고, 타임라인에서 레이어별 셀을 미리보기로 확인해요. 눈금자를 끌어 넘겨 보고, 프레임 길이로 노출 칸을 정해요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 4-7 7.3-7 11a7 7 0 0 0 14 0c0-3.7-3-7-7-11z"/><path d="M12 9c-2 2.3-3.4 4-3.4 5.6a3.4 3.4 0 0 0 6.8 0C15.4 13 14 11.3 12 9z"/></svg></div><h3>어니언 스킨</h3><p>앞뒤 프레임이 빨강 · 파랑으로 비쳐 보여 움직임의 간격을 바로 잡을 수 있어요. 장수와 진하기도 조절해요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><h3>레이어 · 레이어 색</h3><p>배경 · 러프 · 색칠 · 선화를 나눠 그려요. 러프는 파랑, 그림자 지정은 빨강처럼 레이어 색으로 구분하고, 다른 레이어를 흐리게 볼 수도 있어요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></div><h3>펜 태블릿 필압</h3><p>누르는 힘에 따라 굵기가 바뀌어요. 반영 정도와 곡선을 손에 맞게 고르고, 펜이 제대로 인식되는지 바로 확인해요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3a3 3 0 1 0 0 6 3 3 0 1 0 0-6z"/><path d="M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6z"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></div><h3>파트 · 재생 범위</h3><p>장면별로 파트를 나눠 접고 펼치며 관리해요. 재생 범위를 정해 원하는 구간만 반복해서 확인해요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><path d="M5 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div><h3>올가미 선택 · 복사</h3><p>둘러 그려 고른 부분만 옮기거나 지우고, 선택 안쪽에만 그려요. 칸 단위 복사 · 붙여넣기도 돼요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H15a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><path d="M13.5 6.5h.01"/><path d="M17.5 10.5h.01"/><path d="M8.5 7.5h.01"/><path d="M6.5 12.5h.01"/></svg></div><h3>색상</h3><p>추천 색 · 기본 색표 · 최근 사용 색에 사용자 지정 색까지. 화면 어디서든 색을 집어 오는 스포이트도 있어요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div><h3>GIF · MP4 · PNG 내보내기</h3><p>움짤(GIF), 동영상(MP4 · WebM), PNG 한 장 · 묶음(ZIP), 게임용 스프라이트 시트로 저장해요. 전체 · 재생 범위 · 파트만 골라서도 돼요.</p></div><div class="card"><div class="ic"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div><h3>자동 보관 · 프로젝트 파일</h3><p>그리는 대로 이 브라우저에 자동 보관돼요. 레이어까지 그대로인 .thaniya 파일로 저장해 다른 기기에서 이어서 작업해요.</p></div></div>
+</div></section>
+<section id="workflow"><div class="wrap">
+  <div class="eyebrow">작업 흐름</div><h2>러프부터 내보내기까지 네 단계</h2>
+  <p class="lead">레이어를 나눠 두면 고치기 쉬워요. 이렇게 시작해 보세요.</p>
+  <div class="steps"><div class="step"><b>러프</b><p>파란 레이어 색을 켠 러프 레이어에 동작의 큰 흐름을 빠르게 그려요. 어니언 스킨으로 앞뒤 간격을 맞춰요.</p></div><div class="step"><b>선화</b><p>새 레이어에서 러프를 따라 깔끔하게 따라 그려요. 다른 레이어 흐리게(F)를 켜면 선에만 집중할 수 있어요.</p></div><div class="step"><b>색칠</b><p>색칠 레이어를 선화 아래에 두고 채우기로 칠해요. “보이는 그림 기준”을 고르면 선화를 경계로 채워져요.</p></div><div class="step"><b>내보내기</b><p>재생 범위로 확인한 뒤 저장 버튼 옆 ▾에서 GIF · MP4로 내보내요. 원본은 프로젝트 파일로 보관해요.</p></div></div>
+</div></section>
+<section id="keys" class="alt"><div class="wrap">
+  <div class="eyebrow">단축키</div><h2>그리는 손은 그대로, 다른 손으로 빠르게</h2>
+  <p class="lead">편집기에서 <kbd>?</kbd>를 누르면 전체 단축키를, <kbd>Ctrl+,</kbd>로 설정을 열 수 있어요.</p>
+  <div class="keys"><div><span>붓 · 연필 · 지우개</span><kbd>B · P · E</kbd></div><div><span>올가미 선택 · 이동</span><kbd>Q · V</kbd></div><div><span>실행 취소 · 다시 실행</span><kbd>Ctrl+Z · Ctrl+Shift+Z</kbd></div><div><span>이전 · 다음 프레임</span><kbd>A · D (← →)</kbd></div><div><span>위 · 아래 레이어</span><kbd>W · S (↑ ↓)</kbd></div><div><span>재생 · 정지</span><kbd>Enter</kbd></div><div><span>빈 프레임 · 복제</span><kbd>N · Shift+D</kbd></div><div><span>어니언 스킨</span><kbd>U</kbd></div><div><span>다른 레이어 흐리게</span><kbd>F</kbd></div><div><span>파트 나누기</span><kbd>K</kbd></div><div><span>재생 범위 시작 · 끝</span><kbd>Shift+[ · Shift+]</kbd></div><div><span>관련 메뉴</span><kbd>우클릭 · 더블클릭</kbd></div><div><span>양쪽 패널 숨기기</span><kbd>Tab</kbd></div></div>
+</div></section>
+<section id="faq"><div class="wrap">
+  <div class="eyebrow">도움말</div><h2>자주 묻는 질문</h2>
+  <div class="faq"><details><summary>설치해야 하나요?<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>아니요. 브라우저에서 edit.html을 열면 바로 쓸 수 있어요. 인터넷 연결 없이도 동작해요.</p></details><details><summary>작업은 어디에 저장되나요?<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>그리는 대로 이 브라우저 안에 자동 보관되고, 다시 열면 이어서 불러와요. 그림은 서버로 보내지지 않아요. 다른 기기로 옮기거나 백업하려면 프로젝트 파일(.thaniya)로 저장하세요.</p></details><details><summary>펜 태블릿 필압이 안 돼요 (XP-Pen 등)<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>브라우저는 Windows Ink로 필압을 받아요. 태블릿 드라이버의 펜 설정에서 “Windows Ink”를 켜고 브라우저를 다시 열어 주세요. 편집기 옵션 막대에 “펜 인식됨 ✓”이 보이면 성공이에요.</p></details><details><summary>MP4로 저장이 안 돼요<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>MP4 녹화는 최신 Chrome · Edge · Safari에서 지원돼요. 지원하지 않는 브라우저에서는 WebM이나 GIF로 저장해 주세요.</p></details><details><summary>게임 엔진에서 쓸 수 있나요?<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>네. 스프라이트 시트(PNG 한 장)나 PNG 시퀀스(ZIP)로 내보내면 Unity · Godot 같은 엔진에서 바로 쓸 수 있어요. 투명 배경도 지원해요.</p></details></div>
+</div></section>
+<section class="final alt"><div class="wrap">
+  <h2>지금 바로 첫 장면을 그려 보세요</h2>
+  <p class="lead" style="margin-inline:auto">설치도, 가입도 필요 없어요.</p>
+  <div class="cta"><a class="btn acc" href="edit.html">편집 시작하기 <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+</div></section>
+</main>
+<aside class="tp-popup" id="tpPopup" role="dialog" aria-label="Thaniya Project 소개" aria-hidden="true">
+  <button type="button" class="tp-close" id="tpClose" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="tp-head">
+    <div class="tp-logo-wrap"><img src="assets/ThaniyaLogo.png" class="tp-logo" alt="Thaniya Project 로고" onerror="this.parentNode.textContent='T'"></div>
+    <div class="tp-text"><span class="tp-eyebrow">Developed by</span><h2 class="tp-title">Thaniya Project</h2><p class="tp-desc">더 많은 프로젝트가 궁금하다면?</p></div>
+  </div>
+  <a class="tp-go" id="tpGo" href="https://thaniya.co.kr/" target="_blank" rel="noopener noreferrer">공식 사이트 방문하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  <button type="button" class="tp-skip" id="tpSkip">오늘은 그만 보기</button>
+</aside>
+<footer><div class="wrap"><span><b>Thaniya-animation</b> v1.0.0 · 프레임 애니메이션을 간단하게</span><span>© 2026 타니아 · 개발 <a href="https://thaniya.co.kr/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Thaniya Project ↗</a></span></div></footer>
+<script>
+/* Thaniya Project 안내 팝업 — 인트로가 끝나면 띄워요 */
+(function(){const KEY='tp_popup_hidden_until',p=document.getElementById('tpPopup');
+  const hidden=()=>{try{return Date.now()<Number(localStorage.getItem(KEY)||0)}catch(e){return false}};
+  const open=()=>{p.classList.add('show');p.setAttribute('aria-hidden','false')};
+  const close=today=>{p.classList.remove('show');p.setAttribute('aria-hidden','true');if(today)try{localStorage.setItem(KEY,String(Date.now()+864e5))}catch(e){}};
+  document.getElementById('tpClose').onclick=()=>close(false);document.getElementById('tpSkip').onclick=()=>close(true);document.getElementById('tpGo').addEventListener('click',()=>close(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close(false)});
+  const later=()=>{if(!hidden())setTimeout(open,1200)};
+  if(document.documentElement.classList.contains('th-intro'))document.addEventListener('thaniyaintroend',later,{once:true});else later();})();
+const top_=document.getElementById('top');const onS=()=>top_.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+</script>
+</body>
+</html>
