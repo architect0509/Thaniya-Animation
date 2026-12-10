@@ -27,10 +27,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .btn:hover{filter:brightness(1.06)}.btn.ghost:hover{border-color:var(--muted)}
 .top{position:fixed;inset:0 0 auto 0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-bottom-color:var(--line)}
+.tr-host{display:flex;justify-content:center;padding:0 0 10px}
+.tr-host .tr-sw{justify-content:center}
+@media (max-width:640px){.tr-host .tr-hub{display:none}.tr-host{overflow-x:auto;justify-content:flex-start}.tr-host .tr-sw{flex-wrap:nowrap}}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}.logo svg{width:30px;height:30px}
 .nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}.nav a:hover{color:var(--text)}
-.hero{position:relative;padding:148px 0 0;text-align:center;overflow:hidden}
+.hero{position:relative;padding:176px 0 0;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:760px;background:radial-gradient(60% 55% at 50% 0%,rgba(219,190,67,.30),transparent 70%),radial-gradient(40% 40% at 12% 18%,rgba(120,110,255,.20),transparent 70%),radial-gradient(40% 40% at 90% 12%,rgba(255,140,90,.16),transparent 70%);pointer-events:none}
 .hero .wrap{position:relative}
 .appicon{width:84px;height:84px;margin:0 auto 30px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center}.appicon svg{width:56px;height:56px}
@@ -98,22 +101,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:600px){.tp-popup{right:12px;bottom:12px;width:min(288px,calc(100vw - 24px))}}
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.nav{display:none}}
 .pill span{overflow:hidden;text-overflow:ellipsis}
-@media (max-width:600px){.logo span{display:none}.top .btn.sm{padding:0 12px;font-size:13px}.kicker,.note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid,.steps,.keys{grid-template-columns:1fr}section{padding:72px 0}.hero{padding-top:120px}}
+@media (max-width:600px){.logo span{display:none}.top .btn.sm{padding:0 12px;font-size:13px}.kicker,.note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grid,.steps,.keys{grid-template-columns:1fr}section{padding:72px 0}.hero{padding-top:150px}}
 </style>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Thaniya-animation 홈"><svg viewBox="0 0 32 32"><defs><clipPath id="lg1"><rect width="32" height="32" rx="7.5"/></clipPath></defs><g clip-path="url(#lg1)"><rect width="32" height="32" fill="#dbbe43"/><rect width="6" height="32" fill="#1b1b1b"/><rect x="26" width="6" height="32" fill="#1b1b1b"/><rect x="1.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/></g><g transform="translate(7.6 7.4) scale(.7)" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8.5 13.5v.6M15.5 13.5v.6"/><path d="M11.2 16.3h1.6L12 17.1z" fill="#1b1b1b"/></g></svg><span>Thaniya-animation</span></a>
   <nav class="nav" aria-label="주요 메뉴"><a href="mypage.html">마이페이지</a><a href="#features">주요 기능</a><a href="#workflow">작업 흐름</a><a href="#keys">단축키</a><a href="#faq">자주 묻는 질문</a></nav>
-  <span style="display:flex;gap:8px"><a class="btn sm ghost" href="mypage.html">내 작품</a><a class="btn sm acc" href="edit.html">편집 시작</a></span>
-</div></header>
+  <span style="display:flex;gap:8px"><a class="btn sm ghost" href="mypage.html">마이페이지</a><a class="btn sm acc" href="edit.html">편집 시작</a></span>
+</div><div class="wrap tr-host" id="trHost"></div></header>
 <main>
 <section class="hero" id="intro" style="padding-bottom:0"><div class="wrap">
   <div class="appicon" aria-hidden="true"><svg viewBox="0 0 32 32"><defs><clipPath id="lg2"><rect width="32" height="32" rx="7.5"/></clipPath></defs><g clip-path="url(#lg2)"><rect width="32" height="32" fill="#dbbe43"/><rect width="6" height="32" fill="#1b1b1b"/><rect x="26" width="6" height="32" fill="#1b1b1b"/><rect x="1.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="3.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="10.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="17.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="1.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/><rect x="27.8" y="24.4" width="2.4" height="3.2" rx=".7" fill="#dbbe43"/></g><g transform="translate(7.6 7.4) scale(.7)" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8.5 13.5v.6M15.5 13.5v.6"/><path d="M11.2 16.3h1.6L12 17.1z" fill="#1b1b1b"/></g></svg></div>
   <h1>Thaniya-animation</h1>
   <p class="kicker">설치 없이 바로 쓰는 프레임 애니메이션 제작 도구</p>
   <p class="sub">그리고, 넘겨 보고, 움짤과 영상으로.<br>펜 태블릿 필압까지 브라우저에서 그대로.</p>
-  <div class="cta"><a class="btn acc" href="edit.html">편집 시작하기 <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn ghost" href="mypage.html">내 작품 보기</a></div>
+  <div class="cta"><a class="btn acc" href="edit.html">편집 시작하기 <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn ghost" href="mypage.html">마이페이지</a></div>
   <p class="note">무료 · 회원가입 없음 · 작업은 내 브라우저에만 보관돼요</p>
   <div class="formats"><p>이런 형식으로 저장할 수 있습니다</p>
     <div class="fmtrow"><span>GIF</span><span>MP4</span><span>WebM</span><span>PNG</span><span>ZIP</span><span>SPRITE</span><span>THANIYA</span></div></div>
@@ -167,5 +170,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   if(document.documentElement.classList.contains('th-intro'))document.addEventListener('thaniyaintroend',later,{once:true});else later();})();
 const top_=document.getElementById('top');const onS=()=>top_.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 </script>
+<script src="thaniya-root.js"></script>
+<script>/* Thaniya 허브 · 프로그램 전환 줄 (thaniya-root.js) — 누르면 새 창으로 열려요 */
+if(window.ThaniyaRoot)ThaniyaRoot.switcher('#trHost',{app:'anim',currentHref:'mypage.html'});</script>
 </body>
 </html>

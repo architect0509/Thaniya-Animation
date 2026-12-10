@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0e11">
-<title>마이페이지 — Thaniya-animation</title>
+<title>마이페이지 — Thaniya Animation</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3CclipPath id=%22f%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227.5%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path=%22url%28%23f%29%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23dbbe43%22/%3E%3Crect width=%226%22 height=%2232%22 fill=%22%231b1b1b%22/%3E%3Crect x=%2226%22 width=%226%22 height=%2232%22 fill=%22%231b1b1b%22/%3E%3Crect x=%221.8%22 y=%223.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%223.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%221.8%22 y=%2210.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%2210.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%221.8%22 y=%2217.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%2217.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%221.8%22 y=%2224.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3Crect x=%2227.8%22 y=%2224.4%22 width=%222.4%22 height=%223.2%22 rx=%22.7%22 fill=%22%23dbbe43%22/%3E%3C/g%3E%3Cg transform=%22translate%287.6 7.4%29 scale%28.7%29%22 fill=%22none%22 stroke=%22%231b1b1b%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z%22/%3E%3Cpath d=%22M8.5 13.5v.6M15.5 13.5v.6%22/%3E%3Cpath d=%22M11.2 16.3h1.6L12 17.1z%22 fill=%22%231b1b1b%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#0e0e11;--panel:#17171b;--card:#1a1a1f;--raise:#232328;--hover:#2b2b31;--line:#2a2a30;--line2:#36363d;--text:#ececee;--muted:#9b9ba3;--dim:#6b6b73;--accent:#dbbe43;--accent-dim:rgba(219,190,67,.15);--ink:#1b1b1b;--red:#e5484d}
@@ -28,19 +28,19 @@ main{width:min(1180px,100% - 32px);margin:0 auto;padding:28px 0 90px}
 .btn:hover{border-color:var(--muted);background:var(--raise)}
 .btn.acc{background:var(--accent);border-color:var(--accent);color:var(--ink)}.btn.acc:hover{filter:brightness(1.06);background:var(--accent)}
 .btn.dg:hover{border-color:var(--red);color:#ff8a8d}
-.bar{display:flex;align-items:center;gap:8px;margin:22px 0 16px;flex-wrap:wrap}
+.bar{display:flex;align-items:center;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
 .q{flex:1 1 300px;max-width:400px;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--muted)}
 .q:focus-within{border-color:var(--accent)}.q input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text)}
 select.sel{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);font-size:12.5px;font-weight:600}
 .btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
 .stor{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--dim);font-size:11.5px;white-space:nowrap}
 .stor i{display:block;width:110px;height:4px;border-radius:4px;background:var(--line2);overflow:hidden}.stor i b{display:block;height:100%;background:var(--accent);width:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{position:relative;display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:border-color .15s,transform .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--line2)}
 .card.cur{border-color:rgba(219,190,67,.55)}
 .card.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.th{position:relative;aspect-ratio:16/10;background:#121215;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.th{position:relative;aspect-ratio:4/3;background:#121215;display:grid;place-items:center;overflow:hidden;cursor:pointer}
 .th img{max-width:92%;max-height:88%;object-fit:contain;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.4)}
 .th.trans img{background:repeating-conic-gradient(#d4d4d8 0 25%,#fff 0 50%) 0 0/12px 12px}
 .th .empty{color:var(--dim);font-size:12px}
@@ -49,15 +49,15 @@ select.sel{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--li
 .ck{position:absolute;left:10px;top:10px;width:22px;height:22px;border-radius:6px;border:2px solid #fff;background:rgba(0,0,0,.4);display:none;place-items:center;z-index:2}
 .selmode .ck{display:grid}.card.picked .ck{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .ck svg{width:14px;height:14px;stroke-width:3;opacity:0}.card.picked .ck svg{opacity:1}
-.bd{padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .nm{display:flex;align-items:center;gap:6px;min-width:0}
-.nm b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm b{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge{flex:none;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:99px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-dim)}
-.mt{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt.d{color:var(--dim)}
-.cbtns{display:flex;gap:6px;margin-top:10px}
-.cbtns .edit{flex:1;height:32px;border-radius:8px;background:var(--accent);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.mt{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt.d{color:var(--dim)}
+.cbtns{display:flex;gap:5px;margin-top:8px}
+.cbtns .edit{flex:1;height:28px;border-radius:8px;background:var(--accent);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
 .cbtns .edit:hover{filter:brightness(1.06)}
-.cbtns .sq{width:34px;height:32px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--muted)}
+.cbtns .sq{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--muted)}
 .cbtns .sq:hover{color:var(--text);border-color:var(--muted)}
 .menu{position:fixed;z-index:60;min-width:190px;padding:5px;border-radius:11px;background:#2a2a2f;border:1px solid var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.55);display:none}
 .menu.open{display:block}
@@ -89,7 +89,7 @@ select.sel{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--li
   .q{max-width:none;flex-basis:100%}.stor{margin-left:0;width:100%;justify-content:flex-end}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .bd{padding:9px 10px 10px}.nm b{font-size:13px}.mt{font-size:11px}
-  .cbtns .edit{height:30px;font-size:12.5px}.cbtns .sq{width:30px;height:30px}
+  .cbtns .edit{height:28px;font-size:12px}.cbtns .sq{width:28px;height:28px}
   .presets{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
@@ -123,7 +123,7 @@ select.sel{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--li
   <div class="grid" id="grid"></div>
 </main>
 <div class="selbar" id="selbar"><b id="selN">0개 선택</b>
-  <button class="btn" id="sAll">모두 선택</button><button class="btn" id="sBackup"><i data-i="download"></i>백업으로 저장</button>
+  <button class="btn" id="sAll">모두 선택</button><button class="btn" id="sMove" data-tr-pop><i data-i="folder"></i>폴더로 이동</button><button class="btn" id="sBackup"><i data-i="download"></i>백업으로 저장</button>
   <button class="btn dg" id="sDel"><i data-i="trash"></i>삭제</button><button class="btn" id="sCancel">취소</button></div>
 <div class="menu" id="menu"></div>
 <div class="modal" id="mNew"><div class="dlg">
@@ -145,9 +145,10 @@ select.sel{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--li
 </div></div>
 <input type="file" id="file" accept=".thaniya,.meowanim,.json,application/json" multiple hidden>
 <div id="toast"></div>
+<script src="thaniya-root.js"></script>
 <script>
 'use strict';
-const IC={"search": "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z|m21 21-4.3-4.3", "plus": "M12 5v14|M5 12h14", "edit": "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z|m15 5 4 4", "type": "M4 7V4h16v3|M9 20h6|M12 4v16", "more": "M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z|M19 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z|M5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z", "upload": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|M17 8l-5-5-5 5|M12 3v12", "download": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|M7 10l5 5 5-5|M12 15V3", "help": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z|M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3|M12 17h.01", "check": "M20 6 9 17l-5-5", "home": "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "max": "M8 3H5a2 2 0 0 0-2 2v3|M21 8V5a2 2 0 0 0-2-2h-3|M16 21h3a2 2 0 0 0 2-2v-3|M3 16v3a2 2 0 0 0 2 2h3", "square": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "copy": "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z|M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2", "trash": "M3 6h18|M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6|M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", "save": "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z|M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7|M7 3v4a1 1 0 0 0 1 1h7", "x": "M18 6 6 18|m6 6 12 12", "film": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z|M7 3v18|M17 3v18|M3 7.5h4|M3 12h18|M3 16.5h4|M17 7.5h4|M17 16.5h4", "chev": "m6 9 6 6 6-6"};
+const IC={"folder":"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z|M10 13h6|M13.5 10.5 16 13l-2.5 2.5","search": "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z|m21 21-4.3-4.3", "plus": "M12 5v14|M5 12h14", "edit": "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z|m15 5 4 4", "type": "M4 7V4h16v3|M9 20h6|M12 4v16", "more": "M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z|M19 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z|M5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z", "upload": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|M17 8l-5-5-5 5|M12 3v12", "download": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|M7 10l5 5 5-5|M12 15V3", "help": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z|M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3|M12 17h.01", "check": "M20 6 9 17l-5-5", "home": "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z", "max": "M8 3H5a2 2 0 0 0-2 2v3|M21 8V5a2 2 0 0 0-2-2h-3|M16 21h3a2 2 0 0 0 2-2v-3|M3 16v3a2 2 0 0 0 2 2h3", "square": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "copy": "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z|M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2", "trash": "M3 6h18|M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6|M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", "save": "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z|M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7|M7 3v4a1 1 0 0 0 1 1h7", "x": "M18 6 6 18|m6 6 12 12", "film": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z|M7 3v18|M17 3v18|M3 7.5h4|M3 12h18|M3 16.5h4|M17 7.5h4|M17 16.5h4", "chev": "m6 9 6 6 6-6"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 function paint(r=document){$$('i[data-i]',r).forEach(el=>{el.outerHTML=ic(el.dataset.i)})}paint();
@@ -221,7 +222,7 @@ function render(){
 }
 async function load(){try{await migrateOld()}catch(e){}list=await pGetAll();lastId=await idbGet('lastId');
   const cur=list.find(m=>m.id===lastId);const b=$('#bCur');b.hidden=!cur;if(cur){b.href='edit.html?id='+encodeURIComponent(cur.id);b.title=`"${cur.name}" 이어서 편집`}
-  render();storage()}
+  render();storage();if(window.ThaniyaRoot)ThaniyaRoot.refresh()}
 async function storage(){try{const e=await navigator.storage.estimate();const u=e.usage||0,q=e.quota||0;
   $('#stor span').textContent=`${fmtSize(u)} / 약 ${fmtSize(q)}`;$('#stor b').style.width=Math.min(100,Math.max(2,u/q*100))+'%'}catch(e){$('#stor').hidden=true}}
 /* 카드 미리보기 재생 */
@@ -239,7 +240,7 @@ $('#grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(
   if(a.dataset.a==='open'){location.href='edit.html?id='+encodeURIComponent(id);return}
   if(a.dataset.a==='ren'){openRen(id);return}
   if(a.dataset.a==='more'){e.stopPropagation();openMenu(id,a)}});
-function openMenu(id,btn){menuId=id;const m=$('#menu');m.innerHTML=`<button data-m="edit">${ic('edit')}편집하기</button><button data-m="dup">${ic('copy')}복제</button><button data-m="ren">${ic('type')}이름 바꾸기</button>
+function openMenu(id,btn){menuId=id;const m=$('#menu');m.innerHTML=`<button data-m="edit">${ic('edit')}편집하기</button><button data-m="dup">${ic('copy')}복제</button><button data-m="ren">${ic('type')}이름 바꾸기</button><button data-m="mv" data-tr-pop>${ic('folder')}폴더로 이동</button>
   <button data-m="file">${ic('save')}프로젝트 파일로 저장 (.thaniya)</button><hr><button data-m="del" class="dg">${ic('trash')}삭제</button>`;
   m.classList.add('open');const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
   m.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+'px';m.style.top=(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6)+'px'}
@@ -247,6 +248,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,[data-a=
 $('#menu').addEventListener('click',async e=>{const b=e.target.closest('button[data-m]');if(!b)return;$('#menu').classList.remove('open');const id=menuId;
   if(b.dataset.m==='edit')location.href='edit.html?id='+encodeURIComponent(id);
   if(b.dataset.m==='ren')openRen(id);
+  if(b.dataset.m==='mv'&&window.ThaniyaRoot){const c=$(`.card[data-id="${id}"]`);ThaniyaRoot.pickFolder(c||b,{current:ThaniyaRoot.folderOf(id)}).then(f=>{if(f!==undefined)ThaniyaRoot.moveItems([id],f)})}
   if(b.dataset.m==='dup')await duplicate(id);
   if(b.dataset.m==='file')await exportOne(id);
   if(b.dataset.m==='del')askDel([id])});
@@ -265,10 +267,11 @@ $('#dOk').onclick=async()=>{for(const id of delIds){await pDel(id);picked.delete
 /* 선택 모드 */
 $('#bSel').onclick=()=>{selMode=!selMode;if(!selMode)picked.clear();render()};
 $('#sCancel').onclick=()=>{selMode=false;picked.clear();render()};
-$('#sAll').onclick=()=>{const v=view();const all=v.every(m=>picked.has(m.id));v.forEach(m=>all?picked.delete(m.id):picked.add(m.id));render()};
+$('#sAll').onclick=()=>{const v=view().filter(m=>!window.ThaniyaRoot||ThaniyaRoot.isVisible(m.id));const all=v.every(m=>picked.has(m.id));v.forEach(m=>all?picked.delete(m.id):picked.add(m.id));render()};
 $('#sDel').onclick=()=>{if(picked.size)askDel([...picked])};
+$('#sMove').onclick=e=>{if(!picked.size||!window.ThaniyaRoot)return;ThaniyaRoot.pickFolder(e.currentTarget).then(f=>{if(f===undefined)return;ThaniyaRoot.moveItems([...picked],f).then(()=>{selMode=false;picked.clear();render()})})};
 $('#sBackup').onclick=()=>{if(picked.size)backup([...picked])};
-function updSel(){$('#selbar').classList.toggle('on',selMode);$('#selN').textContent=`${picked.size}개 선택`;$('#sDel').disabled=$('#sBackup').disabled=!picked.size}
+function updSel(){$('#selbar').classList.toggle('on',selMode);$('#selN').textContent=`${picked.size}개 선택`;$('#sDel').disabled=$('#sBackup').disabled=$('#sMove').disabled=!picked.size}
 /* 백업 · 불러오기 */
 async function backup(ids){const metas=ids?list.filter(m=>ids.includes(m.id)):list;if(!metas.length){toast('백업할 작품이 없어요');return}
   const projects=[];for(const m of metas){const d=await pdGet(m.id);if(d){const {strip,...meta}=m;projects.push({meta,data:d})}}
@@ -300,7 +303,16 @@ $('#q').oninput=render;$('#sort').onchange=()=>{try{localStorage.setItem('thaniy
 try{const so=localStorage.getItem('thaniya-sort');if(so)$('#sort').value=so}catch(e){}
 $('#bFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
 addEventListener('pageshow',e=>{if(e.persisted)load()});
-load();
+/* Thaniya 루트: 폴더로 작품 정리 · 통합 허브와 연결 (thaniya-root.js) */
+let rootReady=false;
+if(window.ThaniyaRoot)ThaniyaRoot.mount({app:'anim',grid:'#grid',card:'.card[data-id]',idOf:c=>c.dataset.id,search:'#q',mvHost:'.th',tagHost:'.bd',
+  newButtons:'#bNew,.emptyst .btn.acc',
+  items:()=>rootReady?list.map(m=>({id:m.id,title:m.name,sub:`${m.w}×${m.h} · 프레임 ${m.frames} · ${m.fps}fps`,thumb:m.thumb,created:m.created,updated:m.updated})):null,
+  selected:()=>selMode?[...picked]:null,
+  menu:(id,pt)=>{if(!selMode)openMenu(id,pt)},
+  open:id=>{location.href='edit.html?id='+encodeURIComponent(id)},
+  onNew:()=>openNew()});
+load().then(()=>{rootReady=true;if(window.ThaniyaRoot)ThaniyaRoot.refresh()});
 </script>
 </body>
 </html>

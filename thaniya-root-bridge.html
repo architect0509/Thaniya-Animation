@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thaniya 허브 동기화</title>
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#0a0907;color:#f4eedd;font:14px/1.5 "Pretendard","IBM Plex Sans KR","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+main{height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+.ring{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(from 0deg,#ff5fa2,#f7c23c,#26d0a8,#8a7dff,#ff5fa2);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);animation:sp 1.1s linear infinite}
+.done .ring{animation:none}
+@keyframes sp{to{transform:rotate(1turn)}}
+h1{margin:0 0 4px;font-size:16px}p{margin:0;color:#a69d86;font-size:12.5px}
+a{color:#f5b90b}
+button{margin-top:14px;height:38px;padding:0 18px;border-radius:10px;border:0;background:linear-gradient(180deg,#ffd566,#f5b90b);color:#1b1300;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+button.ghost{background:none;border:1px solid rgba(244,238,221,.2);color:#f4eedd;margin-left:6px}
+</style>
+</head>
+<body>
+<main><div><div class="ring"></div><h1 id="t">Thaniya 허브와 동기화하는 중…</h1><p id="s">이 창은 잠시 뒤 저절로 닫혀요.</p></div></main>
+<script src="thaniya-root.js"></script>
+<script>
+/* Thaniya 통합 허브(thaniya.co.kr)가 이 창을 열면,
+   ① 허브가 보낸 변경 사항(폴더 만들기 · 옮기기 …)을 루트(thaniya-root)에 적용하고
+   ② 루트 전체 목록을 허브로 돌려보낸 뒤 창을 닫아요.
+   허브와 프로그램들은 주소(출처)가 달라 저장소를 직접 함께 쓸 수 없어서 이렇게 주고받아요. */
+(function () {
+  'use strict';
+  var R = window.ThaniyaRoot, $ = function (id) { return document.getElementById(id); };
+  var stay = /[?&]stay=1/.test(location.search);
+  function say(t, s, done) { $('t').textContent = t; $('s').innerHTML = s || ''; if (done) document.body.classList.add('done'); }
+  function allowed(o) { return R.HUB_ORIGINS.some(function (re) { return re.test(o); }); }
+  if (!window.opener) { say('Thaniya 통합 허브에서 열어 주세요', '<a href="' + R.HUB_URL + '">통합 허브로 가기</a>', true); return; }
+  addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'tr-sync' || e.source !== window.opener) return;
+    /* 내려받은 허브 앱(파일로 연 Thaniya Hub)은 주소가 없어(origin "null") 누가 보냈는지 확인할 수 없으므로,
+       목록을 보내기 전에 이 창에서 한 번 더 물어봐요. */
+    if (e.origin === 'null' && d.app === 'thaniya-hub-app') {
+      say('내려받은 Thaniya Hub와 동기화할까요?', '이 컴퓨터에서 연 Thaniya Hub 앱이 작업물 목록을 요청했어요.<br><button id="ok">동기화</button><button class="ghost" id="no">취소</button>', true);
+      $('ok').onclick = function () { document.body.classList.remove('done'); say('동기화하는 중…', ''); run(e, d, '*'); };
+      $('no').onclick = function () { window.close(); };
+      return;
+    }
+    if (!allowed(e.origin)) { say('허용되지 않은 주소예요', e.origin, true); return; }
+    run(e, d, e.origin);
+  });
+  function run(e, d, target) {
+    var ops = Array.isArray(d.ops) ? d.ops.slice(0, 2000) : [];
+    (ops.length ? R.applyOps(ops) : Promise.resolve(0)).then(function (n) {
+      return R.snapshot().then(function (snap) {
+        e.source.postMessage({ type: 'tr-snapshot', id: d.id, applied: n, data: snap }, target);
+        say('동기화했어요', '작업물 ' + snap.items.length + '개 · 폴더 ' + snap.folders.length + '개', true);
+        if (!stay) setTimeout(function () { window.close(); }, 350);
+      });
+    }).catch(function (err) {
+      e.source.postMessage({ type: 'tr-error', id: d.id, message: String(err && err.message || err) }, target);
+      say('동기화하지 못했어요', String(err && err.message || err), true);
+    });
+  }
+  /* 준비됐다고 알려요 — 아직 아무 데이터도 보내지 않으므로 대상 주소는 가리지 않아요 */
+  try { window.opener.postMessage({ type: 'tr-hello' }, '*'); } catch (e) {}
+})();
+</script>
+</body>
+</html>
