@@ -76,6 +76,9 @@ svg.i.f{fill:currentColor;stroke:none}
 .ctxm .ctx-row button.ri.on{color:var(--accent);background:var(--accent-dim)}
 .ctxm .ctx-row button.ri.dg:hover{color:#ff8a8d}
 .ctxm .ctx-row .rt{font-size:12.5px;font-weight:600}
+.ctx-rng{gap:8px;padding:4px 4px 6px}
+.ctx-rng input[type=range]{flex:1;min-width:0;width:auto}
+.ctx-rng .rv{font-size:12px;font-weight:600;width:38px;text-align:right;flex:none;font-variant-numeric:tabular-nums;padding-right:4px}
 .ctx-t{padding:6px 10px 6px;font-size:12px;color:var(--dim);font-weight:700;border-bottom:1px solid var(--line2);margin-bottom:4px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .savewin{width:380px;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);overflow:auto;padding:12px 14px 14px;border-radius:16px;background:#2a2a2f}
 .sw-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sw-h b{font-size:16px}
@@ -2462,16 +2465,23 @@ function ctxBtn(it,inRow){const k=ctxActs.push(it.act)-1;
   const tip=it.t+(it.key?` (${it.key})`:'');
   if(inRow)return`<button data-k="${k}" class="ri${it.on?' on':''}${it.danger?' dg':''}"${it.dis?' disabled':''} title="${esc(tip)}" aria-label="${esc(it.t)}">${it.ic?svgIcon(it.ic,1):`<span class="rt">${esc(it.txt||it.t)}</span>`}</button>`;
   return`<button data-k="${k}"${it.dis?' disabled':''}${it.danger?' class="dg"':''}><span class="ck">${it.on===true?'✓':''}</span>${esc(it.t)}${it.key?`<em>${esc(it.key)}</em>`:''}</button>`}
+let ctxRngs=[],ctxFlush=null;
 function showCtx(x,y,items,title){
-  ctxActs=[];
+  if(ctxFlush)ctxFlush();
+  ctxActs=[];ctxRngs=[];
   ctxEl.innerHTML=(title?`<div class="ctx-t">${esc(title)}</div>`:'')+items.map(it=>{
     if(it==='-')return'<hr>';
+    if(it.range){const k=ctxRngs.push(it.range)-1,r=it.range;
+      return`<div class="ctx-row ctx-rng"><span class="rl">${esc(it.label||'')}</span><input type="range" data-r="${k}" min="${r.min}" max="${r.max}" step="${r.step||1}" value="${r.value}" aria-label="${esc(it.label||'')}"><span class="rv">${esc(r.fmt?r.fmt(r.value):String(r.value))}</span></div>`}
     if(it.row)return`<div class="ctx-row">${it.label?`<span class="rl">${esc(it.label)}</span>`:''}${it.row.map(r=>r==='|'?'<i class="rs"></i>':ctxBtn(r,true)).join('')}</div>`;
     return ctxBtn(it,false)}).join('');
+  ctxEl.querySelectorAll('input[data-r]').forEach(inp=>{const r=ctxRngs[+inp.dataset.r],out=inp.nextElementSibling;
+    inp.oninput=()=>{const v=+inp.value;out.textContent=r.fmt?r.fmt(v):v;r.input&&r.input(v)};
+    inp.onchange=()=>{r.change&&r.change(+inp.value)}});
   ctxEl.classList.add('open');const w=ctxEl.offsetWidth,h=ctxEl.offsetHeight;
   ctxEl.style.left=clamp(x,6,innerWidth-w-6)+'px';ctxEl.style.top=(y+h>innerHeight-6?Math.max(6,y-h):y)+'px';
 }
-function hideCtx(){ctxEl.classList.remove('open')}
+function hideCtx(){if(ctxFlush)ctxFlush();ctxEl.classList.remove('open')}
 ctxEl.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const f=ctxActs[+b.dataset.k];hideCtx();f&&f()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#ctxMenu'))hideCtx()},true);
 window.addEventListener('blur',hideCtx);window.addEventListener('resize',hideCtx);
@@ -2504,6 +2514,10 @@ function ctxLayer(id){const L=S.layers.find(l=>l.id===id);const i=S.layers.index
     {t:'아래로',ic:'down',dis:i<=0,act:()=>moveLayer(-1)},{t:'레이어 삭제',ic:'trash',danger:true,dis:S.layers.length<=1,act:delLayer}]},
   {label:'표시',row:[{t:L.visible?'숨기기':'보이기',ic:L.visible?'eye':'eyeOff',on:L.visible,act:()=>toggleVis(id)},{t:L.locked?'잠금 풀기':'잠그기',ic:L.locked?'lock':'unlock',on:!!L.locked,act:()=>toggleLock(id)},
     {t:'레이어 색',ic:'palette',on:!!L.tint,act:()=>toggleTint(id)},{t:'클리핑 (아래 레이어 안에만)',key:'Ctrl+Alt+G',txt:'클리핑',on:!!L.clip,act:()=>toggleClip(id)}]},
+  {label:'불투명도',range:{min:0,max:100,value:Math.round(L.opacity*100),fmt:v=>v+'%',
+    input:v=>{if(opBefore===null){opBefore=L.opacity;ctxFlush=()=>{ctxFlush=null;if(opBefore!==null){const v=Math.round(L.opacity*100);L.opacity=opBefore;opBefore=null;S.layer=id;setLayerOpacity(v)}}}
+      L.opacity=v/100;if(S.layer===id){$('#lyOp').value=v;$('#lyOpV').textContent=v+'%'}onionKey='';render()},
+    change:v=>{ctxFlush=null;if(opBefore!==null){L.opacity=opBefore;opBefore=null}if(Math.round(L.opacity*100)===v)return;S.layer=id;setLayerOpacity(v)}}},
   {label:'합성',row:[['source-over','표준'],['multiply','곱하기'],['screen','스크린'],['lighter','더하기']].map(([v,n])=>({t:n,txt:n,on:(L.blend||'source-over')===v,act:()=>{S.layer=id;setLayerBlend(v)}}))},
   '-',{t:'이름 바꾸기',act:()=>{const nm=$(`#tlGrid .tn[data-l="${id}"] .nm`);if(nm)nm.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))}},
   {t:'아래 레이어와 병합',dis:i<=0,act:mergeDown}]}
